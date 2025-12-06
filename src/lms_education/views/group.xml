@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="group_list" model="ir.ui.view">
+            <field name="name">group</field>
+            <field name="model">le.group</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="course_id"/>
+                </list>
+            </field>
+        </record>
+        <record id="group_form" model="ir.ui.view">
+            <field name="name">group</field>
+            <field name="model">le.group</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="make_schedule" type="object" string="Make Schedule" class="btn-primary" />
+                    </header>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="course_id"/>
+                        </group>
+                        <notebook>
+                            <page string="Student List">
+                                <field name="group_student_ids">
+                                    <list editable="top">
+                                        <field name="student_id"/>
+                                        <field name="status"/>
+                                    </list>
+                                </field>
+                            </page>
+                            <page string="Schedule Tables Pages">
+                                <field name="schedule_table_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="teacher_id"/>
+                                        <field name="start_date"/>
+                                        <field name="end_date"/>
+                                        <field name="weekday_ids" widget="many2many_tags"/>
+                                        <field name="lesson_start_time" widget="float_time"/>
+                                        <field name="lesson_end_time" widget="float_time"/>
+                                    </list>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="group_action" model="ir.actions.act_window">
+            <field name="name">group</field>
+            <field name="res_model">le.group</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <menuitem id="lms_education_menu_root" name="Education"/>
+        <menuitem id="education_menu_course" name="Course" parent="lms_education_menu_root" action="course_action" sequence="1"/>
+        <menuitem id="education_menu_group" name="Group" parent="lms_education_menu_root" action="group_action" sequence="2"/>
+        <menuitem id="education_menu_homework" name="Homework" parent="lms_education_menu_root" action="homework_action" sequence="3"/>
+        <menuitem id="education_menu_lesson" name="Lesson" parent="lms_education_menu_root" action="lesson_action" sequence="4"/>
+        <menuitem id="education_menu_schedule_table" name="Schedule Table" parent="lms_education_menu_root" action="schedule_table_action" sequence="5"/>
+        <menuitem id="education_menu_schedule_lesson" name="Schedule Lesson" parent="lms_education_menu_root" action="schedule_lesson_action" sequence="6"/>
+        <menuitem id="education_menu_schedule_student_lesson" name="Schedule student Lesson" parent="lms_education_menu_root" action="schedule_student_lesson_action" sequence="7"/>
+    </data>
+</odoo>
